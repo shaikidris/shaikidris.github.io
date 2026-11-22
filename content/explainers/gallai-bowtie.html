@@ -1,0 +1,29 @@
+<h2>Split a bowtie into two paths</h2>
+<p>Let triangles <i>hab</i> and <i>hcd</i> share only their centre <i>h</i>.
+  The centre has degree four and the other four vertices have degree two.</p>
+<table>
+  <caption>A path partition of the six bowtie edges</caption>
+  <thead><tr><th scope="col">Path</th><th scope="col">Edges used</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><i>a</i>–<i>b</i>–<i>h</i>–<i>c</i>–<i>d</i></th><td><i>ab</i>, <i>bh</i>, <i>hc</i>, <i>cd</i></td></tr>
+    <tr><th scope="row"><i>a</i>–<i>h</i>–<i>d</i></th><td><i>ah</i>, <i>hd</i></td></tr>
+  </tbody>
+</table>
+<p>The two paths share vertices and partition the edges. They fit Gallai’s
+  ceiling budget of three paths on five vertices.</p>
+<h2>What changes inside a larger graph?</h2>
+<p>Form the subgraph induced by vertices whose degree is even in the original
+  graph. A <em>whole bowtie</em> is a component of that subgraph consisting
+  of two triangles sharing one vertex. Neighbours outside the bowtie can still
+  exist in the original graph. Those neighbours are odd-degree vertices and
+  form its external boundary.</p>
+<p>In the small-boundary theorem, the bowtie has at most four external
+  neighbours, and a second even vertex <i>y</i> lies outside it. Every
+  other even vertex outside the bowtie has degree at most three in the
+  even subgraph. The paper obtains a decomposition within Gallai’s budget
+  with at least two paths ending at <i>y</i>. The isolated example illustrates
+  the local shape. The proof handles how to reconstruct paths through its
+  attachments in a larger graph.</p>
+<p>The Palomar entry lists six checked declarations on bowtie removal,
+  expansion, and associated corollaries. See also the
+  <a href="/gallai/">two-exception endpoint explainer</a>.</p>

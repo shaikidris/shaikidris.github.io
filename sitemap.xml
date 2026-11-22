@@ -19,10 +19,28 @@
     <loc>https://shaikidris.github.io/code/</loc>
   </url>
   <url>
+    <loc>https://shaikidris.github.io/collatz-positive-density/</loc>
+  </url>
+  <url>
     <loc>https://shaikidris.github.io/dixmier/</loc>
   </url>
   <url>
+    <loc>https://shaikidris.github.io/gallai-bowtie/</loc>
+  </url>
+  <url>
     <loc>https://shaikidris.github.io/gallai/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/kkp-asymptotic/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/kkp-counterexamples/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/kkp-localized/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/offline-dag-reachability/</loc>
   </url>
   <url>
     <loc>https://shaikidris.github.io/paper/collatz-first-passage.pdf</loc>
@@ -32,5 +50,14 @@
   </url>
   <url>
     <loc>https://shaikidris.github.io/polylog/paper/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/prime-cover-band/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/prime-star/</loc>
+  </url>
+  <url>
+    <loc>https://shaikidris.github.io/priority-fault-detection/</loc>
   </url>
 </urlset>

@@ -9,7 +9,7 @@
   },
   "areas": [
     {"id": "spectral", "name": "Spectral graph theory", "blurb": "Localized eigenvalue bounds, forbidden subgraphs and exact counterexamples."},
-    {"id": "complexity", "name": "Algorithms and complexity", "blurb": "Exact reachable sets and fault detection in priority controllers."},
+    {"id": "complexity", "name": "Algorithms and complexity", "blurb": "DAG reachability under vertex failures and fault detection in priority controllers."},
     {
       "id": "algebra",
       "name": "Weyl algebras",
@@ -40,7 +40,16 @@
       "summary": "For fixed F with chromatic number r+1 ≥ 3, every sufficiently large F-free graph satisfies F₂(A) ≤ 2(1−1/r)m − (2(1−1/r)−1)Δ(G) + εm. The graphs may be disconnected; a companion theorem identifies F₂ with the first two ordered eigenvalue squares in this range.",
       "msc": ["05C50", "05C35"],
       "repos": ["kkp-asymptotic-spectral-bound"],
-      "palomar": {"id": "PALOMAR-2026-10-17-000005", "version": 1, "declarations": 2, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-10-17-000005", "version": 1, "declarations": 2, "trust": "high"},
+      "explainer": {
+        "url": "/kkp-asymptotic/",
+        "label": "Graduate explainer",
+        "features": "sharpness example and the uniform maximum-degree correction",
+        "edition": "Hexagon v1",
+        "headline": "A spectral bound with a maximum-degree correction",
+        "lead": "A large star shows why the maximum degree changes the asymptotic bound on the two largest adjacency eigenvalues.",
+        "lean_source": "https://github.com/shaikidris/kkp-asymptotic-spectral-bound/tree/8aa258c7a0b06ae96cfa56018bddd60ee643efd5"
+      }
     },
     {
       "id": "kkp-counterexamples",
@@ -50,7 +59,16 @@
       "summary": "Joining K(s,s,s) to K₄ by one bridge gives connected (K₅ minus an edge)-free graphs with arbitrarily many edges whose first two ordered eigenvalue squares sum to more than 4m/3. This refutes KKP Conjecture 1.16 and Li–Liu–Zhang Conjecture 5.4.",
       "msc": ["05C50", "05C35"],
       "repos": ["kkp-connected-spectral-counterexamples"],
-      "palomar": {"id": "PALOMAR-2026-10-16-000012", "version": 1, "declarations": 2, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-10-16-000012", "version": 1, "declarations": 2, "trust": "high"},
+      "explainer": {
+        "url": "/kkp-counterexamples/",
+        "label": "Graduate explainer",
+        "features": "bridge construction, edge count and a two-dimensional spectral certificate",
+        "edition": "Hexagon v1",
+        "headline": "A connected counterexample to an exact two-eigenvalue bound",
+        "lead": "A complete tripartite graph and a four-vertex clique joined by one bridge disprove an exact spectral bound.",
+        "lean_source": "https://github.com/shaikidris/kkp-connected-spectral-counterexamples/tree/c611a4a733fe796809cd941f96ff8f2c294fd1ef"
+      }
     },
     {
       "id": "kkp-localized",
@@ -60,7 +78,32 @@
       "summary": "For every finite noncomplete simple graph on at least two vertices, λ₁² + λ₂² ≤ Σₑ 2(1−1/c(e)), where c(e) is the largest clique containing edge e. The formalization uses the checked BN spectral lift, with attribution to its source.",
       "msc": ["05C50", "05C35"],
       "repos": ["kkp-localized-spectral-bound"],
-      "palomar": {"id": "PALOMAR-2026-10-15-000015", "version": 1, "declarations": 1, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-10-15-000015", "version": 1, "declarations": 1, "trust": "high"},
+      "explainer": {
+        "url": "/kkp-localized/",
+        "label": "Graduate explainer",
+        "features": "triangle-and-edge calculation and the localized inequality",
+        "edition": "Hexagon v1",
+        "headline": "An edge-localized bound for two graph eigenvalues",
+        "lead": "A triangle and a separate edge show how clique sizes bound the squares of the two largest adjacency eigenvalues.",
+        "lean_source": "https://github.com/shaikidris/kkp-localized-spectral-bound/tree/d3593f26e60c27d1cae1967f720f4dd59ad1c4d8"
+      }
+    },
+    {
+      "id": "offline-dag-reachability",
+      "area": "complexity",
+      "title": "Offline Reachability in Directed Acyclic Graphs under Vertex Failures",
+      "summary": "Given a DAG, a common source, and a batch of failure and target sets, decide whether any query retains a reachable target. The paper gives a threshold algorithm for queries with at most two vertex failures.",
+      "preprint": {"doi": "10.5281/zenodo.24142496", "concept": "10.5281/zenodo.24142495", "version": "1.0", "date": "2026-11-11"},
+      "formal_note": "Preprint",
+      "explainer": {
+        "url": "/offline-dag-reachability/",
+        "label": "Graduate explainer",
+        "features": "three failure queries and the threshold time–space tradeoff",
+        "edition": "Zenodo v1.0",
+        "headline": "Offline DAG reachability under vertex failures",
+        "lead": "A small directed acyclic graph shows how to test whether any query still reaches one of its targets after deleting failed vertices."
+      }
     },
     {
       "id": "priority-fault-detection",
@@ -80,7 +123,16 @@
         {"id": "PALOMAR-2026-10-21-000014", "version": 1, "title": "Bounded conjunction and proper-basis algorithms", "declarations": 11, "trust": "high"},
         {"id": "PALOMAR-2026-10-21-000016", "version": 1, "title": "Ordinary resolution for native encodings and observation wrappers", "declarations": 9, "trust": "high"},
         {"id": "PALOMAR-2026-10-22-000011", "version": 1, "title": "Critical recovery, query lower bounds and binary-native width", "declarations": 18, "trust": "high"}
-      ]
+      ],
+      "explainer": {
+        "url": "/priority-fault-detection/",
+        "label": "Graduate explainer",
+        "features": "two-channel example and exact reachable sets",
+        "edition": "Hexagon v1",
+        "headline": "Bridge-fault detection in priority controllers",
+        "lead": "A two-channel example shows how reachable eligible sets reduce a bridge-fault test to a decoder comparison.",
+        "lean_source": "https://github.com/shaikidris/priority-controller-phase1/tree/f4c18653ccc2590ff6d2fe7ca2ff1d904d62681d"
+      }
     },
     {
       "id": "dixmier-mass-six",
@@ -234,7 +286,16 @@
       "msc": ["11B83", "37P99"],
       "preprint": {"doi": "10.5281/zenodo.22871622", "concept": "10.5281/zenodo.22871621", "version": "1.0.0", "date": "2026-09-21"},
       "repos": ["CollatzConvergencePositiveDensity"],
-      "palomar": {"id": "PALOMAR-2026-09-23-000002", "version": 1, "declarations": 18, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-09-23-000002", "version": 1, "declarations": 18, "trust": "high"},
+      "explainer": {
+        "url": "/collatz-positive-density/",
+        "label": "Graduate explainer",
+        "features": "inverse-step table and the logarithmic hitting-time theorem",
+        "edition": "Hexagon v1",
+        "headline": "Positive-density Collatz convergence in logarithmic time",
+        "lead": "A backwards Collatz example introduces the theorem that a positive proportion of starting integers reach 1 in logarithmic time.",
+        "lean_source": "https://github.com/shaikidris/CollatzConvergencePositiveDensity/tree/f0fda887ee60dc8ac4ef0d864935148b03734726"
+      }
     },
     {
       "id": "gallai-two",
@@ -263,7 +324,16 @@
       "preprint": {"doi": "10.5281/zenodo.22754815", "concept": "10.5281/zenodo.22754814", "version": "0.8", "date": "2026-09-14"},
       "software": {"doi": "10.5281/zenodo.22733632", "version": "0.1.0"},
       "repos": ["gallai-bowtie-removal"],
-      "palomar": {"id": "PALOMAR-2026-09-14-000005", "version": 1, "declarations": 6, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-09-14-000005", "version": 1, "declarations": 6, "trust": "high"},
+      "explainer": {
+        "url": "/gallai-bowtie/",
+        "label": "Graduate explainer",
+        "features": "two-path bowtie partition and boundary conditions",
+        "edition": "Zenodo v0.8",
+        "headline": "Gallai’s path-decomposition conjecture with a bowtie",
+        "lead": "Two triangles sharing a vertex illustrate a bowtie edge partition and the role of its external boundary.",
+        "lean_source": "https://github.com/shaikidris/gallai-bowtie-removal/tree/2f19c6ff50ec0a7cb0d979f33870378299d78fea"
+      }
     },
     {
       "id": "prime-star",
@@ -275,7 +345,16 @@
       "msc": ["05C50", "11N05"],
       "preprint": {"doi": "10.5281/zenodo.22163492", "concept": "10.5281/zenodo.22145761", "version": "1.1", "date": "2026-08-29"},
       "repos": ["prime-star-spectra-formalization"],
-      "palomar": {"id": "PALOMAR-2026-08-29-000017", "version": 2, "declarations": 3, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-08-29-000017", "version": 2, "declarations": 3, "trust": "high"},
+      "explainer": {
+        "url": "/prime-star/",
+        "label": "Graduate explainer",
+        "features": "small prime-star table and the leading eigenvalue formula",
+        "edition": "Hexagon v1",
+        "headline": "Prime-star localization in divisibility graphs",
+        "lead": "A graph on the first 30 integers shows how large prime labels create disjoint stars and where the spectral correction begins.",
+        "lean_source": "https://github.com/shaikidris/prime-star-spectra-formalization/tree/fe3fe9fa41f5c69d9e1e16abc6da144511f778b0"
+      }
     },
     {
       "id": "prime-cover-band",
@@ -286,7 +365,16 @@
       "preprint": {"doi": "10.2139/ssrn.7441718", "platform": "SSRN", "version": "2026-09-19", "date": "2026-09-19"},
       "msc": ["05C50", "11N05"],
       "repos": ["prime-cover-power-band-spectra-palomar"],
-      "palomar": {"id": "PALOMAR-2026-09-10-000004", "version": 1, "declarations": 2, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-09-10-000004", "version": 1, "declarations": 2, "trust": "high"},
+      "explainer": {
+        "url": "/prime-cover-band/",
+        "label": "Graduate explainer",
+        "features": "star-degree ranking and the distinction between density-one and every-centre estimates",
+        "edition": "Hexagon v1",
+        "headline": "Prescribed eigenvalues in power bands of prime-cover graphs",
+        "lead": "A table of star degrees introduces the problem of locating adjacency eigenvalues at prescribed ranks in a growing band.",
+        "lean_source": "https://github.com/shaikidris/prime-cover-power-band-spectra-palomar/tree/72288e1f32ba491a873e63647023b70d195f7139"
+      }
     }
   ]
 }

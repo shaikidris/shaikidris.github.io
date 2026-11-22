@@ -1,0 +1,29 @@
+<h2>The star degrees already have an order</h2>
+<p>At cutoff 100, keep only edges <i>n</i>–<i>np</i> with prime <i>p</i> &gt; 10.
+  For a star centred at <i>a</i>, its squared positive eigenvalue is its
+  leaf count, π(100/<i>a</i>) − π(10).</p>
+<table>
+  <caption>First four centres of the large-prime subgraph</caption>
+  <thead><tr><th scope="col">Centre</th><th scope="col">Upper limit on the prime</th><th scope="col">Leaves</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>100</td><td>21</td></tr>
+    <tr><th scope="row">2</th><td>50</td><td>11</td></tr>
+    <tr><th scope="row">3</th><td>100/3</td><td>7</td></tr>
+    <tr><th scope="row">4</th><td>25</td><td>5</td></tr>
+  </tbody>
+</table>
+<p>Putting back the small-prime edges couples the stars. The question is
+  whether we can still estimate the eigenvalue at a prescribed rank in the
+  full graph.</p>
+<h2>Ranks in a growing power band</h2>
+<p>Order the positive adjacency eigenvalues from largest to smallest, with
+  multiplicity. For fixed 21/61 &lt; θ &lt; 1/2, the paper proves that
+  λ<sub><i>a</i></sub><sup>2</sup> = π(<i>X</i>/<i>a</i>) +
+  <i>O</i><sub>θ</sub>(<i>a</i>/log <i>X</i>) for every integer
+  <i>a</i> between <i>X</i><sup>θ</sup>/log <i>X</i> and <i>X</i><sup>θ</sup>.
+  The proof controls approximations in groups of nearby star levels so that
+  the ranks can still be recovered.</p>
+<p>For the wider range 0 &lt; θ &lt; 1/2, the Palomar entry covers selected
+  density-one estimates. The every-centre theorem above is a paper result.
+  See the <a href="/prime-star/">prime-star explainer</a> for the fixed-rank
+  starting point.</p>

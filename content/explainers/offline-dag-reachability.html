@@ -1,0 +1,25 @@
+<h2>One graph, three failure queries</h2>
+<p>Let the source be <i>s</i>, with two branches <i>s</i> → <i>a</i> → <i>t</i>
+  and <i>s</i> → <i>b</i> → <i>u</i>. In each query, remove the failed vertices
+  and look for a surviving directed path to any target in that query.</p>
+<table>
+  <caption>Reachability after deleting vertices</caption>
+  <thead><tr><th scope="col">Failed vertices</th><th scope="col">Targets</th><th scope="col">A target is reachable</th></tr></thead>
+  <tbody>
+    <tr><td>{<i>a</i>}</td><td>{<i>t</i>}</td><td>No</td></tr>
+    <tr><td>{<i>a</i>}</td><td>{<i>t</i>, <i>u</i>}</td><td>Yes, through <i>b</i> to <i>u</i></td></tr>
+    <tr><td>{<i>a</i>, <i>b</i>}</td><td>{<i>t</i>, <i>u</i>}</td><td>No</td></tr>
+  </tbody>
+</table>
+<p>The batch question asks whether at least one query succeeds. Here the
+  second query supplies a witness.</p>
+<h2>Why knowing the batch helps</h2>
+<p>Running a graph search for each query repeats work on the same DAG.
+  The paper gives a threshold algorithm for queries with at most two
+  failures. The threshold trades the work of handling failure pairs
+  against the space used to save information across queries.</p>
+<p>When the number of arcs, queries, and target incidences is each linear
+  in the number of vertices <i>n</i>, the square-root threshold gives
+  <i>Õ</i>(<i>n</i><sup>3/2</sup>) time, where <i>Õ</i> suppresses
+  polylogarithmic factors. Other results give near-linear time under
+  structural restrictions, including polylogarithmic DAG depth.</p>

@@ -1,0 +1,26 @@
+<h2>Two pieces and one bridge</h2>
+<p>Start with three parts of three vertices each and join every pair from distinct
+  parts. Add a separate complete graph on four vertices, then join the pieces
+  with one edge.</p>
+<table>
+  <caption>Edge counts in the smallest member of the proved family</caption>
+  <thead><tr><th scope="col">Piece</th><th scope="col">Edges</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Complete tripartite graph</th><td>27</td></tr>
+    <tr><th scope="row">Complete four-vertex graph</th><td>6</td></tr>
+    <tr><th scope="row">Bridge</th><td>1</td></tr>
+    <tr><th scope="row">Total</th><td>34</td></tr>
+  </tbody>
+</table>
+<p>The forbidden graph is <i>K</i><sub>5</sub> with one edge removed. Every edge
+  of that graph lies in a triangle, so a copy cannot use the bridge. Neither
+  piece contains a copy. One is three-colourable and the other has only four vertices.</p>
+<h2>Where the exact bound fails</h2>
+<p>For 34 edges the proposed bound is 136/3, about 45.333. Compressing the
+  adjacency matrix to the two-dimensional subspace in the proof gives a
+  certified lower bound of about 45.385 for the sum of the two largest
+  eigenvalue squares. Interlacing justifies using that smaller matrix.</p>
+<p>The proof works for equal part sizes <i>s</i> ≥ 3, so the counterexamples
+  have unbounded edge count. The Palomar record covers the connected family and
+  its unboundedness. The <a href="/kkp-asymptotic/">asymptotic theorem</a>
+  allows an error sublinear in the edge count.</p>

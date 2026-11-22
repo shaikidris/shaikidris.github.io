@@ -1,0 +1,23 @@
+<h2>A triangle and a separate edge</h2>
+<p>Take the disjoint union of a triangle and a single edge. For each edge <i>e</i>,
+  let <i>c</i>(<i>e</i>) be the size of the largest clique containing it.</p>
+<table>
+  <caption>How the local weights add to five</caption>
+  <thead><tr><th scope="col">Edges</th><th scope="col">Clique size</th><th scope="col">Total weight</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Three triangle edges</th><td>3</td><td>3 × 4/3 = 4</td></tr>
+    <tr><th scope="row">One separate edge</th><td>2</td><td>1</td></tr>
+  </tbody>
+</table>
+<p>The two largest adjacency eigenvalues are 2 from the triangle and 1 from the
+  other component. Their squares sum to 5, so the bound is attained in this example.</p>
+<h2>What the theorem says</h2>
+<p>For any finite simple noncomplete graph on at least two vertices, the sum of
+  the squares of the two largest adjacency eigenvalues is at most
+  ∑<sub><i>e</i></sub> 2(1 − 1/<i>c</i>(<i>e</i>)). The edge-by-edge weights
+  let the triangle and the separate edge contribute different amounts. In a
+  triangle-free graph every edge has weight 1.</p>
+<p>The paper proves a weighted matrix inequality first and then applies it to
+  the adjacency matrix. The Lean entry is <code>LocalBN.edgeLocalizedNoncompleteUnordered</code>.
+  The same paper gives a <a href="/kkp-counterexamples/">connected counterexample to a different exact bound</a>
+  and a <a href="/kkp-asymptotic/">uniform asymptotic bound</a>.</p>

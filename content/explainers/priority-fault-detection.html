@@ -1,0 +1,27 @@
+<h2>Two channels and one output</h2>
+<p>Call the target channel <i>a</i> and the other channel <i>b</i>. Let the
+  decoder output 1 exactly when <i>a</i> belongs to its eligible set. On the
+  drive-one inputs where the first selector changes, the healthy eligible set
+  is {<i>a</i>}. The table lists the faulty possibilities.</p>
+<table>
+  <caption>Does the decoder see the specified bridge fault?</caption>
+  <thead><tr><th scope="col">Request buses</th><th scope="col">Reachable faulty sets</th><th scope="col">Detection</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One</th><td>{<i>a</i>}, {<i>a</i>, <i>b</i>}</td><td>No. The output stays 1.</td></tr>
+    <tr><th scope="row">Two</th><td>{<i>a</i>}, {<i>b</i>}, {<i>a</i>, <i>b</i>}</td><td>Yes. The set {<i>b</i>} makes the output 0.</td></tr>
+  </tbody>
+</table>
+<h2>Why reachable sets help</h2>
+<p>The paper characterizes exactly which sets a primary input can realize for
+  the specified first-stage bridge fault in a family of priority controllers.
+  A decoder detects the fault if it distinguishes a reachable faulty set
+  from the healthy target singleton. The reachable set can then be lifted to
+  a concrete primary input.</p>
+<p>The reachable family can itself be large. For the guarded decoder syntax
+  studied in the paper, supporting paths and dual-Horn reasoning give a
+  polynomial decision algorithm without enumerating every set. The result
+  applies even to members of this controller family whose native treewidth
+  grows linearly.</p>
+<p>The first Palomar record covers the exact fault image. The other records
+  list their own algorithmic, enumeration, resolution, and lower-bound
+  declarations.</p>

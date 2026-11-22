@@ -1,0 +1,25 @@
+<h2>A star that changes the estimate</h2>
+<p>Take a complete tripartite graph with three parts of size <i>s</i> and
+  a separate star with 4<i>s</i><sup>2</sup> leaves. Their leading adjacency
+  eigenvalues are both 2<i>s</i>.</p>
+<table>
+  <caption>The two pieces in a sharpness example</caption>
+  <thead><tr><th scope="col">Component</th><th scope="col">Edges</th><th scope="col">Largest eigenvalue squared</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Complete tripartite graph</th><td>3<i>s</i><sup>2</sup></td><td>4<i>s</i><sup>2</sup></td></tr>
+    <tr><th scope="row">Star</th><td>4<i>s</i><sup>2</sup></td><td>4<i>s</i><sup>2</sup></td></tr>
+  </tbody>
+</table>
+<p>The union is <i>K</i><sub>4</sub>-free, with <i>m</i> = 7<i>s</i><sup>2</sup>
+  and maximum degree Δ = 4<i>s</i><sup>2</sup>. Its top two eigenvalue squares
+  sum to 8<i>s</i><sup>2</sup>, precisely 4<i>m</i>/3 − Δ/3.</p>
+<h2>The maximum-degree correction</h2>
+<p>Fix a forbidden graph <i>F</i> with chromatic number <i>r</i> + 1 ≥ 3.
+  As <i>m</i> grows, the theorem bounds the two largest adjacency eigenvalue
+  squares by 2(1 − 1/<i>r</i>)<i>m</i> − ((<i>r</i> − 2)/<i>r</i>)Δ + <i>o</i><sub><i>F</i></sub>(<i>m</i>).
+  For every fixed tolerance ε &gt; 0, a single edge threshold makes the error
+  at most ε<i>m</i> for all <i>F</i>-free graphs beyond it.</p>
+<p>The proof separates high-degree vertices, then uses a weighted removal
+  argument on the remaining graph. The Palomar entry covers the version using
+  positive eigenvalues and its ordered-eigenvalue consequence for sufficiently
+  large graphs. See also the <a href="/kkp-localized/">edge-localized result</a>.</p>

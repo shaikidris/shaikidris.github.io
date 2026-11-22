@@ -1,0 +1,25 @@
+<h2>Large-prime stars at a cutoff of 30</h2>
+<p>Join each positive integer <i>n</i> to <i>np</i> whenever <i>p</i> is prime
+  and <i>np</i> ≤ 30. Keep only the edges labelled by primes greater than √30.</p>
+<table>
+  <caption>Two star centres and their leaves</caption>
+  <thead><tr><th scope="col">Centre</th><th scope="col">Leaves</th><th scope="col">Leading eigenvalue squared</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>7, 11, 13, 17, 19, 23, 29</td><td>7</td></tr>
+    <tr><th scope="row">2</th><td>14, 22, 26</td><td>3</td></tr>
+  </tbody>
+</table>
+<p>A product of two primes greater than √30 exceeds 30. Each leaf therefore
+  has a unique large-prime label, so the retained graph is a disjoint union
+  of stars and isolated vertices. A star with <i>d</i> leaves has leading
+  adjacency eigenvalue √<i>d</i>.</p>
+<h2>What the other edges contribute</h2>
+<p>For the full graph with cutoff <i>X</i>, the paper gives
+  λ<sub>1</sub><sup>2</sup> = π(<i>X</i>) + 4∑<sub><i>p</i> ≤ <i>X</i></sub> 1/(<i>p</i> − 1) + <i>o</i>(1),
+  with the sum over primes and π(<i>X</i>) counting primes up to <i>X</i>.
+  The star decomposition is the starting point. The proof tracks excursions
+  from the stars to determine the correction.</p>
+<p>The Palomar entry covers the finite-prime-sum law, its largest-eigenvalue
+  specialization, and a centre–shell dynamics result. The
+  <a href="/prime-cover-band/">power-band explainer</a> asks what happens at a
+  growing rank instead of a fixed one.</p>
