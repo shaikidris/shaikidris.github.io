@@ -92,7 +92,13 @@
       "summary": "Over any characteristic-zero field, P and Q in the first Weyl algebra with QP − PQ = 1 generate the algebra when P has at most six nonzero homogeneous components for deg X = 1 and deg Y = −1. No degree, order or mass bound is imposed on Q.",
       "msc": ["16S32", "16W20", "16W50"],
       "repos": ["DixmierMassSix-Palomar"],
-      "palomar": {"id": "PALOMAR-2026-10-05-000006", "version": 2, "declarations": 1, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-10-05-000006", "version": 2, "declarations": 1, "trust": "high"},
+      "explainer": {
+        "url": "/dixmier/",
+        "covers": "1.10.6",
+        "label": "Graduate explainer",
+        "features": "worked Weyl algebra example, the mass bound and the registered Lean theorem"
+      }
     },
     {
       "id": "polylog",
@@ -239,7 +245,13 @@
       "msc": ["05C38", "05C70"],
       "preprint": {"doi": "10.5281/zenodo.23141299", "concept": "10.5281/zenodo.23134426", "version": "1.1.0", "date": "2026-10-04"},
       "repos": ["gallai-two-exception"],
-      "palomar": {"id": "PALOMAR-2026-10-04-000006", "version": 1, "declarations": 4, "trust": "high"}
+      "palomar": {"id": "PALOMAR-2026-10-04-000006", "version": 1, "declarations": 4, "trust": "high"},
+      "explainer": {
+        "url": "/gallai/",
+        "covers": "1.1.0",
+        "label": "Graduate explainer",
+        "features": "four-vertex path decomposition, endpoint bounds and links to checked Lean results"
+      }
     },
     {
       "id": "gallai-bowtie",

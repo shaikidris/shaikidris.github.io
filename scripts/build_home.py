@@ -345,7 +345,7 @@ def page(d: dict) -> str:
       <div><dt>Open preprints</dt><dd>{n_pre}</dd></div>
       <div><dt>Palomar entries</dt><dd>{n_pal}</dd></div>
       <div><dt>Registered theorem listings</dt><dd>{n_decl}</dd></div>
-      <div><dt>Interactive explainers</dt><dd>{n_ex}</dd></div>
+      <div><dt>Graduate explainers</dt><dd>{n_ex}</dd></div>
     </dl>
   </div>
 </section>
@@ -370,9 +370,8 @@ def page(d: dict) -> str:
 <section id="explainers">
   <div class="wrap">
     <h2>Graduate explainers</h2>
-    <p class="lede">Long-form companion pages for first-year graduate students: the theorem in context,
-    the proof architecture step by step, and figures computed from the actual map. They are optional
-    reading — the preprint is always the reference.</p>
+    <p class="lede">Worked examples and proof guides for first-year graduate students, with links to the
+    preprints and checked Lean declarations.</p>
     <div class="grid excards">{explainer_cards(d)}
     </div>
   </div>

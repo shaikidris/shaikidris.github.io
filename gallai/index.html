@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallai’s path-decomposition conjecture with two exceptional vertices | Idris Ali Shaik</title>
+<meta name="description" content="A worked path decomposition on four vertices explains Gallai’s conjecture, the two-exception theorem, and why two prescribed endpoints can require an extra path.">
+<meta name="author" content="Idris Ali Shaik">
+<link rel="canonical" href="https://shaikidris.github.io/gallai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gallai’s path-decomposition conjecture with two exceptional vertices">
+<meta property="og:description" content="A four-vertex example explains why prescribing both exceptional vertices as endpoints can cost an extra path.">
+<meta property="og:url" content="https://shaikidris.github.io/gallai/">
+<meta property="og:image" content="https://shaikidris.github.io/assets/og-home.png">
+<meta property="og:image:alt" content="Mathematics research by Idris Ali Shaik">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/reading.css">
+<script data-goatcounter="https://shaikidris.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="current-reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap">
+  <a class="brand" href="/">Idris Ali Shaik</a>
+  <nav><a href="/#research">Research</a><a href="/#explainers">Explainers</a></nav>
+</div></header>
+<main id="main">
+<article>
+  <section class="hero"><div class="wrap"><div class="col">
+    <h1 class="paper-title">Gallai’s path-decomposition conjecture with two exceptional vertices</h1>
+    <p class="tagline">How many simple paths does it take to cover every edge exactly once? Prescribing where the paths end makes the question harder.</p>
+    <p class="byline">Idris Ali Shaik · Graduate explainer</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://hexagonmath.org/2610.00286v1">Preprint on Hexagon</a>
+      <a class="btn" href="https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea">Pinned Lean 4 source</a>
+      <a class="btn" href="https://palomar-registry.org/entry?id=PALOMAR-2026-10-04-000006&amp;version=1">Palomar v1</a>
+    </div>
+  </div></div></section>
+
+  <section class="doc"><div class="wrap"><div class="col">
+    <h2>What Gallai’s conjecture asks</h2>
+    <p>Gallai’s conjecture proposes that the edges of any connected finite simple
+      graph on <i>n</i> vertices can be partitioned into at most ⌈<i>n</i>/2⌉
+      simple paths. A path uses each of its vertices at most once. Different
+      paths may share vertices, and every edge belongs to exactly one path.</p>
+
+    <h2>A four-vertex example</h2>
+    <p>Start with the complete graph on <i>h</i>, <i>x</i>, <i>a</i> and <i>b</i>,
+      and remove the edge <i>hx</i>. Then <i>h</i> and <i>x</i> have degree two
+      and <i>a</i> and <i>b</i> have degree three. Each row below partitions
+      the same five edges.</p>
+    <table aria-label="Three decompositions of the complete graph on four vertices minus one edge">
+      <thead><tr><th scope="col">Endpoint requirement</th><th scope="col">Paths</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Two paths end at <i>h</i></th><td><i>h</i>–<i>a</i>–<i>x</i>–<i>b</i> and <i>h</i>–<i>b</i>–<i>a</i></td></tr>
+        <tr><th scope="row">Two paths end at <i>x</i></th><td><i>x</i>–<i>a</i>–<i>h</i>–<i>b</i> and <i>x</i>–<i>b</i>–<i>a</i></td></tr>
+        <tr><th scope="row">Two paths end at each of <i>h</i> and <i>x</i></th><td><i>h</i>–<i>a</i>–<i>x</i>, <i>h</i>–<i>b</i>–<i>x</i> and <i>a</i>–<i>b</i></td></tr>
+      </tbody>
+    </table>
+    <p>Why does the last row need three paths? Each internal appearance
+      contributes two edges to a vertex’s degree, so each odd-degree vertex
+      needs an endpoint. That gives at least one endpoint each at <i>a</i>
+      and <i>b</i>, in addition to two each at <i>h</i> and <i>x</i>. Two paths
+      provide only four endpoints.</p>
+
+    <h2>What the two-exception theorem proves</h2>
+    <p>Choose two distinct even-degree vertices <i>h</i> and <i>x</i> in a
+      connected finite simple graph. In the subgraph induced by the even-degree
+      vertices, every vertex outside this pair must have at most three neighbours.
+      The chosen vertices may be nonadjacent.</p>
+    <p>For either chosen vertex, there is a decomposition into at most ⌈<i>n</i>/2⌉
+      paths with at least two ending there. The two choices may use different
+      decompositions. One decomposition can meet both endpoint requirements
+      within ⌊<i>n</i>/2⌋ + 1 paths. For odd <i>n</i>, this is exactly Gallai’s bound.</p>
+
+    <h2>What Lean checks</h2>
+    <p>The Palomar entry lists four checked declarations covering the ceiling
+      bound, the prescribed endpoint, and the simultaneous endpoint results.
+      <a href="https://doi.org/10.5281/zenodo.23141299">The Zenodo preprint</a>
+      gives the theorem statements and proofs.</p>
+    <p>A separate paper treats
+      <a href="https://doi.org/10.5281/zenodo.22754815">Gallai’s conjecture for graphs with small bowtie boundaries</a>.
+      Its checked results are listed in a <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-09-14-000005&amp;version=1">separate Palomar entry</a>.</p>
+  </div></div></section>
+</article>
+</main>
+<footer><div class="wrap"><div class="col">
+  <a href="/#explainers">More graduate explainers</a> · <a href="/dixmier/">The rank-one Dixmier conjecture</a>
+</div></div></footer>
+</body>
+</html>
