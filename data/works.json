@@ -92,17 +92,40 @@
     {
       "id": "offline-dag-reachability",
       "area": "complexity",
-      "title": "Offline Reachability in Directed Acyclic Graphs under Vertex Failures",
-      "summary": "Given a DAG, a common source, and a batch of failure and target sets, decide whether any query retains a reachable target. The paper gives a threshold algorithm for queries with at most two vertex failures.",
-      "preprint": {"doi": "10.5281/zenodo.24142496", "concept": "10.5281/zenodo.24142495", "version": "1.0", "date": "2026-11-11"},
-      "formal_note": "Preprint",
+      "title": "Near-Linear Preprocessing for Reachability After Two Vertex Failures in DAGs and Reducible Flowgraphs",
+      "summary": "A deterministic single-source reachability oracle for DAGs and reducible flowgraphs answers queries in constant time after at most two vertex failures. Lean 4 verifies the correctness and word-RAM resource bounds of Theorem 1.1.",
+      "preprint": {
+        "doi": "10.5281/zenodo.24653425",
+        "concept": "10.5281/zenodo.24142495",
+        "version": "1.4.1",
+        "date": "2026-11-29",
+        "license": "CC BY 4.0"
+      },
       "explainer": {
         "url": "/offline-dag-reachability/",
         "label": "Graduate explainer",
         "features": "three failure queries and the threshold time–space tradeoff",
         "edition": "Zenodo v1.0",
         "headline": "Offline DAG reachability under vertex failures",
-        "lead": "A small directed acyclic graph shows how to test whether any query still reaches one of its targets after deleting failed vertices."
+        "lead": "A small directed acyclic graph shows how to test whether any query still reaches one of its targets after deleting failed vertices.",
+        "covers": "1.0"
+      },
+      "also": [
+        {
+          "label": "SSRN",
+          "url": "https://papers.ssrn.com/abstract=7692598"
+        }
+      ],
+      "repos": [
+        "paper-b-palomar"
+      ],
+      "palomar": {
+        "id": "PALOMAR-2026-11-29-000076",
+        "version": 1,
+        "title": "Theorem 1.1",
+        "declarations": 1,
+        "trust": "high",
+        "source_url": "https://github.com/shaikidris/paper-b-palomar/tree/5712854c5c02f0b754587841d3674fbd1e545d53"
       }
     },
     {
