@@ -44,7 +44,7 @@ node scripts/test_collatz_primer.js
 ```
 
 Use `--pandoc /path/to/pandoc` when Pandoc is installed outside PATH.
-Use `--kkp-guide` or `--gallai-guide` to rebuild a single graduate guide.
+Use `--kkp-guide`, `--gallai-guide`, or `--polylog-guide` to rebuild a single graduate guide.
 Edit the guide’s Markdown in `content/explainers/`, then run the homepage build
 to refresh the sitemap.
 No Python package is required by the site generators.

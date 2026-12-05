@@ -471,7 +471,7 @@ def page(d: dict) -> str:
   <div class="wrap">
     <h2>Graduate explainers</h2>
     <p class="lede">Worked examples and proof guides for first-year graduate students, with links to the
-    preprints and checked Lean declarations. <a href="/kkp-guide/">Spectral graph theory guide</a> · <a href="/gallai-guide/">Gallai path decomposition guide</a></p>
+    preprints and checked Lean declarations. <a href="/kkp-guide/">Spectral graph theory guide</a> · <a href="/gallai-guide/">Gallai path decomposition guide</a> · <a href="/polylog-guide/">Collatz first-passage guide</a></p>
     <div class="grid excards">{explainer_cards(d)}
     </div>
   </div>

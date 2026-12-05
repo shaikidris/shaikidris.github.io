@@ -219,22 +219,41 @@ def render_gallai_guide(works, author, pandoc):
     return render_guide(guide, author, pandoc)
 
 
+def render_polylog_guide(works, author, pandoc):
+    work = works["polylog"]
+    guide = {
+        **work,
+        "explainer": {
+            "url": "/polylog-guide/",
+            "headline": "A graduate guide to Collatz first passage and polylogarithmic descent",
+            "lead": "Follow an orbit from 13, count where 16 starting values land, and see how entropy gives the exponent 9.9911.",
+            "lean_source": work["palomar"]["source_url"],
+        },
+    }
+    return render_guide(guide, author, pandoc)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pandoc', default='pandoc', help='Pandoc executable (default: pandoc on PATH)')
     parser.add_argument('--check', action='store_true', help='compare generated output without writing')
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument('--kkp-guide', action='store_true', help='build or check only the spectral graph guide')
-    selection.add_argument('--gallai-guide', action='store_true', help='build or check only the Gallai guide')
+    guides = {
+        'kkp-guide': render_kkp_guide,
+        'gallai-guide': render_gallai_guide,
+        'polylog-guide': render_polylog_guide,
+    }
+    for slug in guides:
+        selection.add_argument(f'--{slug}', dest='guide', action='store_const', const=slug,
+                               help=f'build or check only /{slug}/')
     args = parser.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
     works = {work["id"]: work for work in data["works"]}
     author = data["author"]["name"]
-    outputs = {} if args.kkp_guide or args.gallai_guide else render_all(args.pandoc)
-    if not args.gallai_guide:
-        outputs[SITE / 'kkp-guide' / 'index.html'] = render_kkp_guide(works, author, args.pandoc)
-    if not args.kkp_guide:
-        outputs[SITE / 'gallai-guide' / 'index.html'] = render_gallai_guide(works, author, args.pandoc)
+    outputs = {} if args.guide else render_all(args.pandoc)
+    selected = (args.guide,) if args.guide else guides
+    for slug in selected:
+        outputs[SITE / slug / 'index.html'] = guides[slug](works, author, args.pandoc)
     for path, text in outputs.items():
         if args.check:
             if not path.exists() or path.read_text() != text:
