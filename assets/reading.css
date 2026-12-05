@@ -12,6 +12,7 @@
 .current-reading .declarations dt { margin-top: 1.4rem; overflow-wrap: anywhere; }
 .current-reading .declarations dd { margin: .4rem 0 1rem; }
 .current-reading .doc table { display: block; max-width: 100%; overflow-x: auto; }
+.current-reading .doc figure img { display: block; max-width: 100%; height: auto; }
 .current-reading .doc h2, .current-reading .doc h3 { scroll-margin-top: 5rem; }
 .current-reading .collatz-primer { opacity: 1; transform: none; }
 @media (max-width: 34rem) {

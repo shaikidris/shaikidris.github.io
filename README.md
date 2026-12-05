@@ -44,9 +44,9 @@ node scripts/test_collatz_primer.js
 ```
 
 Use `--pandoc /path/to/pandoc` when Pandoc is installed outside PATH.
-To rebuild only the spectral graph guide, run `python3 scripts/build_paper.py --kkp-guide`.
-Edit its Markdown in `content/explainers/kkp-guide.md`, then run the homepage
-build to refresh the sitemap.
+Use `--kkp-guide` or `--gallai-guide` to rebuild a single graduate guide.
+Edit the guide’s Markdown in `content/explainers/`, then run the homepage build
+to refresh the sitemap.
 No Python package is required by the site generators.
 
 Before updating a reading edition, download its published source and PDF,

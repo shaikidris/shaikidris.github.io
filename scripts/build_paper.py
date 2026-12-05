@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build current paper reading pages and the spectral graph guide.
+"""Build current paper reading pages and graduate guides.
 
 Run after updating data/works.json, content/, and the public manuscript files.
 Requires Pandoc; --pandoc can name an explicit executable. No private manuscript
@@ -184,9 +184,14 @@ def render_all(pandoc):
     return outputs
 
 
-def render_kkp_guide(pandoc):
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    works = {work["id"]: work for work in data["works"]}
+def render_guide(guide, author, pandoc):
+    route = guide["explainer"]["url"].strip("/")
+    source = SITE / "content" / "explainers" / f"{route}.md"
+    body = paper_body(source.read_text(encoding="utf-8"), pandoc, section_divs=False)
+    return explainer_page(guide, author, body, math=True)
+
+
+def render_kkp_guide(works, author, pandoc):
     results = [works[f"kkp-{key}"] for key in ("localized", "counterexamples", "asymptotic")]
     guide = {
         "preprint": results[0]["preprint"],
@@ -197,19 +202,39 @@ def render_kkp_guide(pandoc):
             "lead": "Worked graphs and proof ideas for the edge-localized bound, the connected counterexample, and the sharp asymptotic bound.",
         },
     }
-    source = SITE / "content" / "explainers" / "kkp-guide.md"
-    body = paper_body(source.read_text(encoding="utf-8"), pandoc, section_divs=False)
-    return explainer_page(guide, data["author"]["name"], body, math=True)
+    return render_guide(guide, author, pandoc)
+
+
+def render_gallai_guide(works, author, pandoc):
+    work = works["gallai-two"]
+    guide = {
+        **work,
+        "explainer": {
+            "url": "/gallai-guide/",
+            "headline": "A graduate guide to Gallai path decompositions with two exceptional even vertices",
+            "lead": "Six diagrams show how endpoint parity, edge restoration, and a windmill reduction give Gallai’s bound for this class of graphs.",
+            "lean_source": "https://github.com/shaikidris/gallai-two-exception/tree/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea",
+        },
+    }
+    return render_guide(guide, author, pandoc)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pandoc', default='pandoc', help='Pandoc executable (default: pandoc on PATH)')
     parser.add_argument('--check', action='store_true', help='compare generated output without writing')
-    parser.add_argument('--kkp-guide', action='store_true', help='build or check only the spectral graph guide')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--kkp-guide', action='store_true', help='build or check only the spectral graph guide')
+    selection.add_argument('--gallai-guide', action='store_true', help='build or check only the Gallai guide')
     args = parser.parse_args()
-    outputs = {} if args.kkp_guide else render_all(args.pandoc)
-    outputs[SITE / 'kkp-guide' / 'index.html'] = render_kkp_guide(args.pandoc)
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    works = {work["id"]: work for work in data["works"]}
+    author = data["author"]["name"]
+    outputs = {} if args.kkp_guide or args.gallai_guide else render_all(args.pandoc)
+    if not args.gallai_guide:
+        outputs[SITE / 'kkp-guide' / 'index.html'] = render_kkp_guide(works, author, args.pandoc)
+    if not args.kkp_guide:
+        outputs[SITE / 'gallai-guide' / 'index.html'] = render_gallai_guide(works, author, args.pandoc)
     for path, text in outputs.items():
         if args.check:
             if not path.exists() or path.read_text() != text:
