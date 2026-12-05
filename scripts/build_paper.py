@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build current Collatz reading pages from checked-in published sources.
+"""Build current paper reading pages and the spectral graph guide.
 
 Run after updating data/works.json, content/, and the public manuscript files.
 Requires Pandoc; --pandoc can name an explicit executable. No private manuscript
@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from build_home import BASE, DATA, hexagon_record, palomar_url, preprint_url
+from build_home import BASE, DATA, explainer_page, hexagon_record, palomar_url, preprint_url
 
 SITE = Path(__file__).resolve().parent.parent
 
@@ -24,15 +24,14 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def paper_body(source, pandoc):
+def paper_body(source, pandoc, *, section_divs=True):
     # The common page chrome supplies the title. Preserve the published text.
     source = re.sub(r"\A#\s+[^\n]+\n", "", source, count=1)
-    return subprocess.run(
-        [pandoc, "--from", "markdown+tex_math_dollars+tex_math_single_backslash"
-         "+pipe_tables+fenced_divs+raw_html+header_attributes", "--to", "html5",
-         "--mathjax", "--section-divs"],
-        input=source, text=True, capture_output=True, check=True,
-    ).stdout
+    args = [pandoc, "--from", "markdown+tex_math_dollars+tex_math_single_backslash"
+            "+pipe_tables+fenced_divs+raw_html+header_attributes", "--to", "html5", "--mathjax"]
+    if section_divs:
+        args.append("--section-divs")
+    return subprocess.run(args, input=source, text=True, capture_output=True, check=True).stdout
 
 
 def record_links(w):
@@ -185,12 +184,33 @@ def render_all(pandoc):
     return outputs
 
 
+def render_kkp_guide(pandoc):
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    works = {work["id"]: work for work in data["works"]}
+    results = [works[f"kkp-{key}"] for key in ("localized", "counterexamples", "asymptotic")]
+    guide = {
+        "preprint": results[0]["preprint"],
+        "palomar_entries": [{**work["palomar"], "title": work["title"]} for work in results],
+        "explainer": {
+            "url": "/kkp-guide/",
+            "headline": "A graduate guide to Three Conjectures on the First Two Graph Eigenvalues",
+            "lead": "Worked graphs and proof ideas for the edge-localized bound, the connected counterexample, and the sharp asymptotic bound.",
+        },
+    }
+    source = SITE / "content" / "explainers" / "kkp-guide.md"
+    body = paper_body(source.read_text(encoding="utf-8"), pandoc, section_divs=False)
+    return explainer_page(guide, data["author"]["name"], body, math=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pandoc', default='pandoc', help='Pandoc executable (default: pandoc on PATH)')
     parser.add_argument('--check', action='store_true', help='compare generated output without writing')
+    parser.add_argument('--kkp-guide', action='store_true', help='build or check only the spectral graph guide')
     args = parser.parse_args()
-    for path, text in render_all(args.pandoc).items():
+    outputs = {} if args.kkp_guide else render_all(args.pandoc)
+    outputs[SITE / 'kkp-guide' / 'index.html'] = render_kkp_guide(args.pandoc)
+    for path, text in outputs.items():
         if args.check:
             if not path.exists() or path.read_text() != text:
                 parser.exit(1, f'Stale reading page: {path}\n')
@@ -199,7 +219,7 @@ def main():
             path.write_text(text)
             print('Wrote', path.relative_to(SITE))
     if args.check:
-        print('Reading pages match the published sources, PDF hashes and current records.')
+        print('Reading pages match the current sources and records.')
 
 
 if __name__ == '__main__':
