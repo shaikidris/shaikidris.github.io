@@ -99,6 +99,9 @@ def row(w: dict, owner: str) -> str:
 
     repos = " · ".join(f'<a href="{repo_url(r, owner)}" rel="noopener">{esc(r)}</a>'
                        for r in w.get("repos", []))
+    if w.get("lean_snapshot"):
+        repos = (f'<a href="{esc(w["lean_snapshot"])}" rel="noopener">Lean source · '
+                 f'{esc(w["lean_snapshot"].split("/")[-1][:10])}</a>')
     sw = w.get("software")
     sw_html = (f'<span class="sub">Lean archive <a href="{doi_url(sw["doi"])}" rel="noopener">'
                f'{esc(sw["doi"].split("zenodo.")[-1])}</a></span>') if sw else ""
@@ -113,6 +116,8 @@ def row(w: dict, owner: str) -> str:
               f'<span class="trust">{esc(pal["trust"])} trust · {decl} declaration{"s" if decl != 1 else ""}</span>') +
               (f'<a class="sub" href="{esc(pal["source_url"])}" rel="noopener">Registered source snapshot</a>' if pal.get("source_url") else ''))
     formal = ''.join(formal_parts) if pals else f'<span class="sub">{esc(w.get("formal_note", "No registered formalization linked."))}</span>'
+    if pals and w.get("lean_snapshot") and w.get("formal_note"):
+        formal = f'<span class="sub">{esc(w["formal_note"])}</span>' + formal
     if len(pals) > 1:
         formal = f'<details><summary>{len(pals)} Palomar records · {sum(p["declarations"] for p in pals)} theorem listings</summary>{formal}</details>'
     formal += f'<span class="sub repos">{repos}</span>{sw_html}'
@@ -321,6 +326,9 @@ def jsonld(d: dict) -> str:
             alternates = [preprint_url(w["preprint"])] + [x["url"] for x in w.get("also", [])]
             item["url"] = primary_url
             item["sameAs"] = list(dict.fromkeys(url for url in alternates if url != primary_url))
+        if w.get("lean_snapshot"):
+            item["subjectOf"] = {"@type": "SoftwareSourceCode", "url": w["lean_snapshot"]}
+            item["sameAs"] = list(dict.fromkeys(item.get("sameAs", []) + [a["url"] for a in w["also"]]))
         parts.append({"@type": "ListItem", "position": i, "item": item})
     doc = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE,
            "name": f"{a['name']} — Mathematics research",
