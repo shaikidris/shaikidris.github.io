@@ -425,15 +425,13 @@ def page(d: dict) -> str:
     <h1>{esc(a['name'])}</h1>
     <p class="tagline">
       {esc(a['affiliation'])} working in number theory, graph theory, algebra and complexity.
-      My first <strong>breakthrough</strong> was quantitative <strong>Collatz descent</strong>
-      from first principles, proving almost-all results in ordinary natural density.
-      Subsequent <strong>breakthroughs</strong> include proved cases of
-      <strong>Gallai’s path-decomposition conjecture</strong> and the
-      <strong>rank-one Dixmier conjecture</strong> for elements of mass at most six.
+      My first result on Collatz descent was a personal breakthrough.
+      I proved quantitative bounds for almost all starting integers in the sense of natural density.
+      Since then, I’ve proved cases of Gallai’s path-decomposition conjecture and the
+      rank-one Dixmier conjecture for elements of mass at most six.
       I also study spectral graph bounds, construct counterexamples to exact color-critical
       two-eigenvalue conjectures, and develop polynomial fault-detection algorithms.
-      My research combines mathematical proofs with Lean&nbsp;4 formalization;
-      selected results are registered in <strong>Palomar</strong>.
+      I formalize some of my proofs in Lean&nbsp;4. Selected results are registered in Palomar.
     </p>
     <p class="professional-note">
       Outside mathematics, I work in engineering leadership at Zeta, with a background in
