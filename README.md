@@ -71,12 +71,17 @@ An optional `hexagon` record makes Hexagon the primary reading link while
 keeping the independently versioned Zenodo archive. `primary` can explicitly
 select another public record, as with CET's SSRN link. `source_url` pins the
 registered Lean source rather than relying on a moving default branch.
+The GigaLean author profile links to indexed repositories. An optional
+`prove2me` link points to a mission for that work. Check the credited author,
+source commit and goal on the mission page. Neither link changes the Palomar
+entry count or its selected declarations.
 
 ```sh
 python3 scripts/build_home.py --check  # read-only Zenodo/Palomar drift check
 ```
 
-This check reports missing or changed publication and registry records; it
+This check reports missing or changed publication and registry records, including
+registration versions, selected counts, trust levels and source URLs when supplied. It
 does not prove manuscript-to-formalization correspondence. Refresh the selected
 declarations and inspect their exact registered source when updating claims.
 

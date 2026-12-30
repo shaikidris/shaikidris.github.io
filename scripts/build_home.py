@@ -114,13 +114,16 @@ def row(w: dict, owner: str) -> str:
               f'<span class="pid">View on Palomar · {esc(pal["id"].replace("PALOMAR-", ""))}</span>'
               f'<span class="pv">v{pal["version"]}</span></a>'
               f'<span class="trust">{esc(pal["trust"])} trust · {decl} declaration{"s" if decl != 1 else ""}</span>') +
-              (f'<a class="sub" href="{esc(pal["source_url"])}" rel="noopener">Registered source snapshot</a>' if pal.get("source_url") else ''))
+              (f'<a class="sub" href="{esc(pal["source_url"])}" rel="noopener">Registered source snapshot</a>'
+               if pal.get("source_url") and pal["source_url"] != w.get("lean_snapshot") else ''))
     formal = ''.join(formal_parts) if pals else f'<span class="sub">{esc(w.get("formal_note", "No registered formalization linked."))}</span>'
     if pals and w.get("lean_snapshot") and w.get("formal_note"):
         formal = f'<span class="sub">{esc(w["formal_note"])}</span>' + formal
     if len(pals) > 1:
         formal = f'<details><summary>{len(pals)} Palomar records · {sum(p["declarations"] for p in pals)} theorem listings</summary>{formal}</details>'
     formal += f'<span class="sub repos">{repos}</span>{sw_html}'
+    if w.get("prove2me"):
+        formal += f'<a class="sub" href="{esc(w["prove2me"])}" rel="noopener">Prove2Me mission</a>'
 
     ex = w.get("explainer")
     if ex:
@@ -294,7 +297,7 @@ def jsonld(d: dict) -> str:
     a = d["author"]
     person = {"@type": "Person", "@id": BASE + "#author", "name": a["name"], "url": BASE,
               "identifier": f"https://orcid.org/{a['orcid']}",
-              "sameAs": [f"https://orcid.org/{a['orcid']}", f"https://github.com/{a['github']}", a['linkedin']]}
+              "sameAs": [f"https://orcid.org/{a['orcid']}", f"https://github.com/{a['github']}", a['linkedin'], a['gigalean']]}
     parts = []
     for i, w in enumerate(d["works"], 1):
         item = {"@type": "ScholarlyArticle", "name": w["title"], "abstract": w["summary"],
@@ -346,6 +349,7 @@ def page(d: dict) -> str:
     n_pre = preprint_count(works)
     n_pal = sum(len(palomar_records(w)) for w in works)
     n_decl = sum(p["declarations"] for w in works for p in palomar_records(w))
+    social_rev = f"{REV}-{n_pre}-{n_pal}-{n_decl}"
     n_ex = sum(1 for w in works if w.get("explainer"))
     filters = "".join(
         f'<button type="button" class="chip-btn" data-filter="{esc(x["id"])}" aria-pressed="false">{esc(x["name"])}</button>'
@@ -373,14 +377,14 @@ def page(d: dict) -> str:
 <meta property="og:title" content="{esc(a['name'])} — Mathematics research">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}">
-<meta property="og:image" content="{BASE}assets/og-home.png?v={REV}">
+<meta property="og:image" content="{BASE}assets/og-home.png?v={social_rev}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(a['name'])} — mathematics research and formal verification">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(a['name'])} — Mathematics research">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{BASE}assets/og-home.png?v={REV}">
+<meta name="twitter:image" content="{BASE}assets/og-home.png?v={social_rev}">
 <meta name="twitter:image:alt" content="{esc(a['name'])} — mathematics research and formal verification">
 
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -443,6 +447,7 @@ def page(d: dict) -> str:
       <a class="btn" href="{orcid}" rel="noopener me">ORCID</a>
       <a class="btn" href="{esc(a['linkedin'])}" rel="noopener me">LinkedIn</a>
       <a class="btn" href="https://palomar-registry.org/" rel="noopener">Palomar registry</a>
+      <a class="btn" href="{esc(a['gigalean'])}" rel="noopener me">GigaLean profile</a>
       <a class="btn" href="https://hexagonmath.org/search?q=idris+ali+shaik" rel="noopener">Papers on Hexagon</a>
       <a class="btn" href="https://github.com/{esc(a['github'])}" rel="noopener me">GitHub</a>
       <a class="btn" href="{zenodo}" rel="noopener">All records on Zenodo</a>
@@ -560,11 +565,34 @@ def get(url: str):
     return json.loads(out.stdout)
 
 
+def registration_drift(work: dict, pal: dict, entry: dict) -> list[str]:
+    """Check the selected version, even when its registry ID has not changed."""
+    problems = []
+    if (entry["id"], entry["version"], entry["status"]) != (pal["id"], pal["version"], "registered"):
+        problems.append("registration ID, version or status")
+    if entry["trust"]["level"] != pal["trust"]:
+        problems.append("trust level")
+    if len(entry["formalization"]["theorem_names"]) != pal["declarations"]:
+        problems.append("selected declaration count")
+    repo = entry["source"]["repository"]
+    if repo.split("/", 1)[-1] not in work["repos"]:
+        problems.append("repository")
+    url = f'https://github.com/{repo}/tree/{entry["source"]["commit"]}'
+    if pal.get("source_url", url) != url:
+        problems.append("registered source commit")
+    return problems
+
+
 def check(d: dict) -> int:
     drift = 0
     orcid = d["author"]["orcid"]
     known_pre = {w["preprint"]["concept"] for w in d["works"] if w.get("preprint", {}).get("concept")}
-    known_pal = {p["id"] for w in d["works"] for p in palomar_records(w)}
+    registered = {}
+    for w in d["works"]:
+        for pal in palomar_records(w):
+            if pal["id"] in registered:
+                raise ValueError(f"Duplicate registration {pal['id']}")
+            registered[pal["id"]] = (w, pal)
 
     for w in d["works"]:
         pre = w.get("preprint")
@@ -572,7 +600,7 @@ def check(d: dict) -> int:
             rid = pre["doi"].split("zenodo.")[-1]
             latest = get(f"https://zenodo.org/api/records/{rid}/versions/latest")
             v = str(latest["metadata"].get("version", "")).lstrip("vV")
-            if v != pre["version"]:
+            if v != pre["version"] or latest["doi"] != pre["doi"]:
                 drift += 1
                 print(f"[preprint] {w['id']}: works.json v{pre['version']} -> Zenodo v{v} ({latest['doi']})")
             ex = w.get("explainer")
@@ -581,7 +609,7 @@ def check(d: dict) -> int:
         for pal in palomar_records(w):
             rec = get(f"https://data.palomar-registry.org/versions/{pal['id']}.json")
             top = max((x["version"] for x in rec["entries"] if x.get("status") == "registered"), default=0)
-            if top and top != pal["version"]:
+            if top != pal["version"]:
                 drift += 1
                 print(f"[palomar] {w['id']}: works.json v{pal['version']} -> registry v{top}")
 
@@ -590,11 +618,22 @@ def check(d: dict) -> int:
         if r["metadata"]["resource_type"].get("type") == "publication" and r.get("conceptdoi") not in known_pre:
             drift += 1
             print(f"[new preprint] {r['metadata']['title']} ({r['doi']}) is not in works.json")
-    q = urllib.parse.urlencode({"q": d["author"]["name"], "trust": "all"})
-    for e in get(f"https://data.palomar-registry.org/api/v1/results?{q}")["entries"]:
-        if e["id"] not in known_pal and any(a.get("name") == d["author"]["name"] for a in e.get("authors", [])):
+    q = urllib.parse.urlencode({"q": d["author"]["github"]})
+    feed = get(f"https://data.palomar-registry.org/api/v1/results?{q}")
+    if feed.get("next") or feed.get("dropped"):
+        raise ValueError("Incomplete Palomar feed. Check all pages before reporting parity.")
+    for e in feed["entries"]:
+        if e["id"] in registered:
+            work, record = registered.pop(e["id"])
+            for field in registration_drift(work, record, e):
+                drift += 1
+                print(f"[palomar] {work['id']}: check {field} for {e['id']}")
+        elif any(a.get("name") == d["author"]["name"] for a in e.get("authors", [])):
             drift += 1
             print(f"[new palomar] {e['id']} v{e['version']}: {e['title']} is not in works.json")
+    for missing in registered:
+        drift += 1
+        print(f"[palomar] {missing} is missing from the public catalogue")
 
     print("no drift" if not drift else f"{drift} item(s) differ from the live records")
     return 1 if drift else 0

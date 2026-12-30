@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_home import DATA, explainer_page, jsonld
+from build_home import DATA, explainer_page, jsonld, registration_drift, row, palomar_records
 from build_sitemap import BASE, SITE, render
 
 class SEOTests(unittest.TestCase):
@@ -13,10 +13,44 @@ class SEOTests(unittest.TestCase):
         author = doc['mainEntity']
         self.assertEqual(author['url'], BASE)
         self.assertIn('https://www.linkedin.com/in/shaikidris/', author['sameAs'])
+        self.assertIn('https://gigalean.org/@shaikidris', author['sameAs'])
         for entry in doc['hasPart']['itemListElement']:
             item = entry['item']
             self.assertEqual(item['author']['@id'], author['@id'])
             self.assertNotIn(item['url'], item.get('sameAs', []))
+
+    def test_registered_sources_and_mission_links(self):
+        data = json.loads(DATA.read_text())
+        home = (SITE / 'index.html').read_text()
+        records = [p for work in data['works'] for p in palomar_records(work)]
+        self.assertEqual(len(records), len({p['id'] for p in records}))
+        self.assertIn(f'Palomar entries</dt><dd>{len(records)}</dd>', home)
+        total = sum(p['declarations'] for p in records)
+        self.assertIn(f'Registered theorem listings</dt><dd>{total}</dd>', home)
+        self.assertEqual(home.count(f'-{len(records)}-{total}">'), 2)
+        for work in data['works']:
+            with self.subTest(work=work['id']):
+                section = row(work, data['author']['github'])
+                for p in palomar_records(work):
+                    if p.get('source_url'):
+                        self.assertEqual(section.count(p['source_url']), 1)
+                if work.get('prove2me'):
+                    self.assertTrue(work['prove2me'].startswith('https://prove2.me/missions/'))
+                    self.assertIn(work['prove2me'], section)
+                    self.assertEqual(home.count(work['prove2me']), 1)
+
+    def test_right_id_and_count_do_not_validate_wrong_commit(self):
+        pal = dict(id='entry', version=2, trust='high', declarations=1,
+                   source_url='https://github.com/owner/repo/tree/' + 'a' * 40)
+        published = dict(id='entry', version=2, status='registered', trust={'level': 'high'},
+                         formalization={'theorem_names': ['A']},
+                         source={'repository': 'owner/repo', 'commit': 'a' * 40})
+        work = {'repos': ['repo']}
+        self.assertEqual(registration_drift(work, pal, published), [])
+        published['source']['commit'] = 'b' * 40
+        self.assertEqual(registration_drift(work, pal, published), ['registered source commit'])
+        published['formalization']['theorem_names'].append('B')
+        self.assertIn('selected declaration count', registration_drift(work, pal, published))
 
     def test_committed_sitemap_matches_public_pages(self):
         self.assertEqual((SITE / 'sitemap.xml').read_text(), render())
