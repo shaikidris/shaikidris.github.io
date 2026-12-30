@@ -53,12 +53,9 @@
         {
           "label": "SSRN",
           "url": "https://ssrn.com/abstract=7771342"
-        },
-        {
-          "label": "Hexagon v1 (earlier edition)",
-          "url": "https://hexagonmath.org/2612.03609v1"
         }
       ],
+      "hexagon": {"url": "https://hexagonmath.org/2612.03609v2", "version": "2", "date": "2026-12-30"},
       "repos": [
         "goldbach-small-summand-palomar"
       ],
