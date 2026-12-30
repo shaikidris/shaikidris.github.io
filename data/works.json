@@ -37,29 +37,41 @@
       "id": "goldbach-small-summand",
       "area": "primes",
       "title": "Goldbach representations with a summand at most X^(0.37+ε) for almost all even integers in (X,X+X^(3/4)]",
-      "summary": "For almost every even integer in each interval (X, X + X^(3/4)], one Goldbach summand can be at most X^(0.37+ε). With a cutoff of (log X)² the lower proportion is at least 13/64 on these intervals and 5/16 on dyadic intervals.",
+      "summary": "For any fixed ε > 0, almost every even integer in each interval (X, X + X^(3/4)] is a sum of two primes with one at most X^(0.37+ε). With the smaller prime at most ⌊(log X)²⌋, the lower limiting proportion exceeds 20.907% on these intervals and is at least 5/16 on (X, 2X].",
       "msc": [
         "11P32",
         "11N05",
         "11M26"
       ],
       "preprint": {
-        "doi": "10.5281/zenodo.25344431",
+        "doi": "10.5281/zenodo.25790807",
         "concept": "10.5281/zenodo.24682553",
-        "version": "1.2",
-        "date": "2026-12-18"
+        "version": "1.3",
+        "date": "2026-12-30"
       },
       "also": [
         {
           "label": "SSRN",
-          "url": "https://doi.org/10.2139/ssrn.7771342"
+          "url": "https://ssrn.com/abstract=7771342"
+        },
+        {
+          "label": "Hexagon v1 (earlier edition)",
+          "url": "https://hexagonmath.org/2612.03609v1"
         }
       ],
       "repos": [
         "goldbach-small-summand-palomar"
       ],
-      "lean_snapshot": "https://github.com/shaikidris/goldbach-small-summand-palomar/tree/580fb81e40523c87c6ab583a9d29793deb8726b6",
-      "formal_note": "The four Lean declarations include the elementary θ/4 bound. The spectral bounds 13/64 and 5/16 are outside the selection. Submitted to Palomar. Registration pending as of 18 December 2026."
+      "lean_snapshot": "https://github.com/shaikidris/goldbach-small-summand-palomar/tree/a5551b8228c2bedccff20026313c6eec70dff8b4",
+      "formal_note": "The sharper proportions are outside the four registered results. For composite complements, the separate Lean source below gives a coefficient of 0.752629 and the paper raises it to 0.761079, rounded to six decimals.",
+      "palomar": {
+        "id": "PALOMAR-2026-12-19-000151",
+        "version": 1,
+        "declarations": 4,
+        "trust": "high",
+        "title": "Power cutoff, zero-density margin, elementary θ/4 bound and critical scale",
+        "source_url": "https://github.com/shaikidris/goldbach-small-summand-palomar/tree/580fb81e40523c87c6ab583a9d29793deb8726b6"
+      }
     },
     {
       "id": "prime-shift-covering",
