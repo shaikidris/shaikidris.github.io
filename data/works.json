@@ -286,6 +286,31 @@
       }
     },
     {
+      "id": "collatz-fixed-threshold",
+      "area": "collatz",
+      "title": "Majority descent below 29 × 2^91 and an explicit convergence bound for the Collatz map",
+      "summary": "More than 50.02386% of the positive integers have a Collatz iterate below 29 × 2^91, and more than 9.12973% have an iterate below 2^71. Both sets have natural density.",
+      "msc": [
+        "11B83",
+        "37P99"
+      ],
+      "hexagon": {
+        "url": "https://hexagonmath.org/2701.00789v1",
+        "version": "1",
+        "date": "2027-01-01"
+      },
+      "preprint": {
+        "doi": "10.5281/zenodo.25868366",
+        "concept": "10.5281/zenodo.25868365",
+        "version": "1",
+        "date": "2027-01-01"
+      },
+      "also": [],
+      "lean_snapshot": "https://github.com/shaikidris/CollatzDescent220-Palomar/tree/17dedc81c7690142ce7bbb0a39932890851e2ad3",
+      "formal_note": "Lean 4 proves the separate bound p(2^220) > 0.500888187. Equation (1) remains open for formalization.",
+      "prove2me": "https://prove2.me/missions/Majority_descent_below_%2429%5Ccdot_2%5E%7B91%7D%24_and_an_explicit_convergence_bound_for_the_Collatz_map"
+    },
+    {
       "id": "polylog",
       "prove2me": "https://prove2.me/missions/Polylogarithmic_descent_for_almost_all_Collatz_orbits_in_natural_density",
       "hexagon": {

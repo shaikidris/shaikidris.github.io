@@ -556,13 +556,27 @@ def page(d: dict) -> str:
 
 # --------------------------------------------------------------------------- check
 
-def get(url: str):
+def get(url: str, *, accept: str = "application/json"):
     # curl uses the system trust store; python.org builds of Python ship without
     # one until "Install Certificates.command" is run.
     out = subprocess.run(["curl", "-fsSL", "--max-time", "30",
-                          "-A", "shaikidris-site-check", url],
+                          "-A", "shaikidris-site-check", "-H", f"Accept: {accept}", url],
                          capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
+
+
+def zenodo_version(url: str, latest: dict) -> str:
+    """Prefer the author label. Unlabelled records display the repository version index."""
+    label = latest["metadata"].get("version")
+    if label:
+        return str(label).lstrip("vV")
+    record = get(url, accept="application/vnd.inveniordm.v1+json")
+    versions = record["versions"]
+    if (str(record["id"]) != str(latest["id"])
+            or record["pids"]["doi"]["identifier"] != latest["doi"]
+            or not record["is_published"] or not versions["is_latest"]):
+        raise ValueError(f"Inconsistent Zenodo version metadata for {latest['doi']}")
+    return str(versions["index"])
 
 
 def registration_drift(work: dict, pal: dict, entry: dict) -> list[str]:
@@ -598,8 +612,9 @@ def check(d: dict) -> int:
         pre = w.get("preprint")
         if pre and pre.get("doi", "").startswith("10.5281/zenodo."):
             rid = pre["doi"].split("zenodo.")[-1]
-            latest = get(f"https://zenodo.org/api/records/{rid}/versions/latest")
-            v = str(latest["metadata"].get("version", "")).lstrip("vV")
+            url = f"https://zenodo.org/api/records/{rid}/versions/latest"
+            latest = get(url)
+            v = zenodo_version(url, latest)
             if v != pre["version"] or latest["doi"] != pre["doi"]:
                 drift += 1
                 print(f"[preprint] {w['id']}: works.json v{pre['version']} -> Zenodo v{v} ({latest['doi']})")

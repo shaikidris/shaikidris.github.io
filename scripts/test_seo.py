@@ -3,11 +3,28 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from build_home import DATA, explainer_page, jsonld, registration_drift, row, palomar_records
+from build_home import DATA, explainer_page, jsonld, registration_drift, row, palomar_records, zenodo_version
 from build_sitemap import BASE, SITE, render
 
 class SEOTests(unittest.TestCase):
+    @patch("build_home.get")
+    def test_unlabelled_zenodo_version_must_match_the_same_record(self, get):
+        latest = {"metadata": {"version": "v4.0.2"}, "id": 34, "doi": "10.5281/zenodo.34"}
+        self.assertEqual(zenodo_version("url", latest), "4.0.2")
+        get.assert_not_called()
+        del latest["metadata"]["version"]
+        record = {"id": "34", "pids": {"doi": {"identifier": latest["doi"]}},
+                  "is_published": True, "versions": {"index": 2, "is_latest": True}}
+        get.return_value = record
+        self.assertEqual(zenodo_version("url", latest), "2")
+        for wrong in ({"id": "33"}, {"pids": {"doi": {"identifier": "10.5281/zenodo.33"}}},
+                      {"versions": {"index": 2, "is_latest": False}}, {"is_published": False}):
+            get.return_value = {**record, **wrong}
+            with self.assertRaises(ValueError):
+                zenodo_version("url", latest)
+
     def test_author_profiles_and_article_identity(self):
         doc = json.loads(jsonld(json.loads(DATA.read_text())))
         author = doc['mainEntity']
